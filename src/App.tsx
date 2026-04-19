@@ -5,7 +5,7 @@ import TodoHeader from "./components/TodoHeader"
 import TodoList from "./components/TodoList"
 
 
-interface Todo {
+export interface Todo {
   id: number
   text: string
   completed: boolean
@@ -30,6 +30,8 @@ function App() {
       text: todoItem,
       completed: false
     }])
+
+    event.currentTarget.reset()
   }
 
 

@@ -1,13 +1,13 @@
 import { themeConfig } from "../../contexts/theme"
 import { ThemeContext } from "../../contexts/ThemeContext"
 import { useContext } from "react";
+import type { Todo } from "../../App";
 
 interface TodoListProps {
     todoList: Todo[]
-
 }
 
-const TodoList = ({todoList}: TodoListProps) => {
+const TodoList = ({ todoList }: TodoListProps) => {
     const { theme } = useContext(ThemeContext);
 
     return (
@@ -30,27 +30,34 @@ const TodoList = ({todoList}: TodoListProps) => {
                     }
                 </ul>
 
-                <div className={`text-sm flex justify-between p-4 ${themeConfig[theme].layout.textColor}`}>
+                {todoList.length > 0 &&
 
-                    <p>{todoList.length} items total</p>
+                    <div className={`text-sm flex justify-between p-4 ${themeConfig[theme].layout.textColor}`}>
 
-                    <div className="hidden sm:flex gap-4">
-                        <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>All</button>
-                        <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
-                        <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
+                        <p>{todoList.length} items total</p>
+
+                        <div className="hidden sm:flex gap-4">
+                            <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>All</button>
+                            <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
+                            <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
+                        </div>
+
+                        <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Clear Selected</button>
+
                     </div>
+                }
 
-                    <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Clear Selected</button>
+            </div>
 
+            {todoList.length > 0 &&
+
+
+                <div className={`flex justify-center gap-5 py-4 rounded-md mt-4 ${themeConfig[theme].todo.backgroundColor} ${themeConfig[theme].layout.textColor} sm:hidden`}>
+                    <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>All</button>
+                    <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
+                    <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
                 </div>
-
-            </div>
-
-            <div className={`flex justify-center gap-5 py-4 rounded-md mt-4 ${themeConfig[theme].todo.backgroundColor} ${themeConfig[theme].layout.textColor} sm:hidden`}>
-                <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>All</button>
-                <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
-                <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
-            </div>
+            }
         </>
     )
 }
