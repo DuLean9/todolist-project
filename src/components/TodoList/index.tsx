@@ -9,9 +9,10 @@ interface TodoListProps {
     toggleTodoCompleted: (id: number) => void
     setFilter: (filter: "all" | "active" | "completed") => void
     filter: "all" | "active" | "completed"
+    clearCompleted: () => void
 }
 
-const TodoList = ({ todoList, toggleTodoCompleted, setFilter, filter }: TodoListProps) => {
+const TodoList = ({ todoList, toggleTodoCompleted, setFilter, filter, clearCompleted}: TodoListProps) => {
     const { theme } = useContext(ThemeContext);
 
     return (
@@ -48,10 +49,9 @@ const TodoList = ({ todoList, toggleTodoCompleted, setFilter, filter }: TodoList
                         <button onClick={() => setFilter("completed")} className={`${filter === "completed" && "text-bright-blue"} cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
                     </div>
 
-                    <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Clear Selected</button>
+                    <button onClick={clearCompleted} className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Clear Selected</button>
 
                 </div>
-                // comentario
 
 
             </div>
