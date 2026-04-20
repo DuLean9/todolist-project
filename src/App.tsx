@@ -34,6 +34,23 @@ function App() {
     event.currentTarget.reset()
   }
 
+  const toggleTodoCompleted = (id: number) => {
+    const newTodoList = todoList.map(todo => {
+      if (todo.id === id) {
+        const completed = !todo.completed
+
+        return {
+          ...todo,
+          completed
+        }
+      }
+
+      return todo
+    })
+
+    setTodoList(newTodoList)
+  }
+
 
   return (
     <TodoContainer>
@@ -42,7 +59,7 @@ function App() {
 
       <TodoForm addTodo={addTodo} />
 
-      <TodoList todoList={todoList} />
+      <TodoList todoList={todoList} toggleTodoCompleted={toggleTodoCompleted} />
 
     </TodoContainer>
   )
