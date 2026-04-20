@@ -51,6 +51,7 @@ const TodoList = ({ todoList, toggleTodoCompleted, setFilter, filter }: TodoList
                     <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Clear Selected</button>
 
                 </div>
+                // comentario
 
 
             </div>
