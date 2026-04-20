@@ -17,6 +17,7 @@ function App() {
   // variavel que armazena o valor do estado e variavel que atualiza valor do estado
   // e no useState o estado inicial do valor
   // esse Todo[] quer dizer: uma lista de Todo
+  const [filter, setFilter] = useState<"all" | "active" | "completed">("all")
 
   const addTodo = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -38,6 +39,8 @@ function App() {
     const newTodoList = todoList.map(todo => {
       if (todo.id === id) {
         const completed = !todo.completed
+        console.log(completed);
+
 
         return {
           ...todo,
@@ -51,6 +54,12 @@ function App() {
     setTodoList(newTodoList)
   }
 
+  const filteredTodos = todoList.filter(todo => {
+    if (filter === "active") return !todo.completed
+    if (filter === "completed") return todo.completed
+    return true
+  })
+
 
   return (
     <TodoContainer>
@@ -59,7 +68,12 @@ function App() {
 
       <TodoForm addTodo={addTodo} />
 
-      <TodoList todoList={todoList} toggleTodoCompleted={toggleTodoCompleted} />
+      <TodoList
+        todoList={filteredTodos}
+        toggleTodoCompleted={toggleTodoCompleted}
+        setFilter={setFilter}
+        filter={filter}
+       />
 
     </TodoContainer>
   )

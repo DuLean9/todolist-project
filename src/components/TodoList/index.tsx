@@ -7,9 +7,11 @@ import IconCheck from "/images/icon-check.svg"
 interface TodoListProps {
     todoList: Todo[]
     toggleTodoCompleted: (id: number) => void
+    setFilter: (filter: "all" | "active" | "completed") => void
+    filter: "all" | "active" | "completed"
 }
 
-const TodoList = ({ todoList, toggleTodoCompleted }: TodoListProps) => {
+const TodoList = ({ todoList, toggleTodoCompleted, setFilter, filter }: TodoListProps) => {
     const { theme } = useContext(ThemeContext);
 
     return (
@@ -34,34 +36,32 @@ const TodoList = ({ todoList, toggleTodoCompleted }: TodoListProps) => {
                     }
                 </ul>
 
-                {todoList.length > 0 &&
 
-                    <div className={`text-sm flex justify-between p-4 ${themeConfig[theme].layout.textColor}`}>
 
-                        <p>{todoList.length} items total</p>
+                <div className={`text-sm flex justify-between p-4 ${themeConfig[theme].layout.textColor}`}>
 
-                        <div className="hidden sm:flex gap-4">
-                            <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>All</button>
-                            <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
-                            <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
-                        </div>
+                    <p>{todoList.length} items total</p>
 
-                        <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Clear Selected</button>
-
+                    <div className="hidden sm:flex gap-4">
+                        <button onClick={() => setFilter("all")} className={`${filter === "all" && "text-bright-blue"} cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>All</button>
+                        <button onClick={() => setFilter("active")} className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
+                        <button onClick={() => setFilter("completed")} className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
                     </div>
-                }
+
+                    <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Clear Selected</button>
+
+                </div>
+
 
             </div>
 
-            {todoList.length > 0 &&
 
+            <div className={`flex justify-center gap-5 py-4 rounded-md mt-4 ${themeConfig[theme].todo.backgroundColor} ${themeConfig[theme].layout.textColor} sm:hidden`}>
+                <button onClick={() => setFilter("all")} className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>All</button>
+                <button onClick={() => setFilter("active")} className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
+                <button onClick={() => setFilter("completed")} className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
+            </div>
 
-                <div className={`flex justify-center gap-5 py-4 rounded-md mt-4 ${themeConfig[theme].todo.backgroundColor} ${themeConfig[theme].layout.textColor} sm:hidden`}>
-                    <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>All</button>
-                    <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
-                    <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
-                </div>
-            }
         </>
     )
 }
