@@ -44,8 +44,8 @@ const TodoList = ({ todoList, toggleTodoCompleted, setFilter, filter }: TodoList
 
                     <div className="hidden sm:flex gap-4">
                         <button onClick={() => setFilter("all")} className={`${filter === "all" && "text-bright-blue"} cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>All</button>
-                        <button onClick={() => setFilter("active")} className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
-                        <button onClick={() => setFilter("completed")} className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
+                        <button onClick={() => setFilter("active")} className={`${filter === "active" && "text-bright-blue"} cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
+                        <button onClick={() => setFilter("completed")} className={`${filter === "completed" && "text-bright-blue"} cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
                     </div>
 
                     <button className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Clear Selected</button>
@@ -57,9 +57,9 @@ const TodoList = ({ todoList, toggleTodoCompleted, setFilter, filter }: TodoList
 
 
             <div className={`flex justify-center gap-5 py-4 rounded-md mt-4 ${themeConfig[theme].todo.backgroundColor} ${themeConfig[theme].layout.textColor} sm:hidden`}>
-                <button onClick={() => setFilter("all")} className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>All</button>
-                <button onClick={() => setFilter("active")} className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
-                <button onClick={() => setFilter("completed")} className={`cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
+                <button onClick={() => setFilter("all")} className={`${filter === "all" && "text-bright-blue"} cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>All</button>
+                <button onClick={() => setFilter("active")} className={`${filter === "active" && "text-bright-blue"} cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Active</button>
+                <button onClick={() => setFilter("completed")} className={`${filter === "completed" && "text-bright-blue"} cursor-pointer ${theme === "dark" ? "hover:text-purple-100" : "hover:text-navy-850"}`}>Completed</button>
             </div>
 
         </>
