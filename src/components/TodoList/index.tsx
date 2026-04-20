@@ -3,6 +3,7 @@ import { ThemeContext } from "../../contexts/ThemeContext"
 import { useContext } from "react";
 import type { Todo } from "../../hooks/useTodo";
 import IconCheck from "/images/icon-check.svg"
+import IconCross from "/images/icon-cross.svg"
 
 interface TodoListProps {
     todoList: Todo[]
@@ -10,9 +11,10 @@ interface TodoListProps {
     setFilter: (filter: "all" | "active" | "completed") => void
     filter: "all" | "active" | "completed"
     clearCompleted: () => void
+    removeTodo: (id: number) => void
 }
 
-const TodoList = ({ todoList, toggleTodoCompleted, setFilter, filter, clearCompleted}: TodoListProps) => {
+const TodoList = ({ todoList, toggleTodoCompleted, setFilter, filter, clearCompleted, removeTodo}: TodoListProps) => {
     const { theme } = useContext(ThemeContext);
 
     return (
@@ -23,7 +25,7 @@ const TodoList = ({ todoList, toggleTodoCompleted, setFilter, filter, clearCompl
                 <ul>
                     {
                         todoList.map(todo => (
-                            <li className={`p-6 border-b ${themeConfig[theme].todo.borderColor}`} key={todo.id}>
+                            <li className={`group p-6 border-b ${themeConfig[theme].todo.borderColor}`} key={todo.id}>
                                 <div className="flex items-center gap-4">
                                     <span className="w-6 h-6 rounded-full hover:bg-[linear-gradient(to_right,hsl(192,100%,67%),hsl(280,87%,65%))] hover:p-px">
                                         <button onClick={() => toggleTodoCompleted(todo.id)} className={`w-full h-full border ${themeConfig[theme].todo.borderColor} rounded-full cursor-pointer ${themeConfig[theme].todo.backgroundColor} ${todo.completed && "bg-[linear-gradient(to_right,hsl(192,100%,67%),hsl(280,87%,65%))]"}`}>
@@ -31,6 +33,9 @@ const TodoList = ({ todoList, toggleTodoCompleted, setFilter, filter, clearCompl
                                         </button>
                                     </span>
                                     <p className={`${themeConfig[theme].todo.textColor} ${todo.completed && "line-through opacity-50"}`}>{todo.text}</p>
+                                    <button onClick={() => removeTodo(todo.id)} className={`ml-auto cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity`}>
+                                        <img src={IconCross} alt="Icone remover" />
+                                    </button>
                                 </div>
                             </li>
                         ))
